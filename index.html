@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicCare Pro | النظام الذكي لإدارة العيادات والمراكز الطبية مدى الحياة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark: #0b132b;
+            --dark-2: #1c2541;
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --teal: #0d9488;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #128c7e;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --gold: #f59e0b;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.75; overflow-x: hidden; }
+
+        /* Navbar */
+        nav {
+            background: rgba(11, 19, 43, 0.97); backdrop-filter: blur(10px); color: #fff;
+            padding: 14px 6%; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 900; }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 700; transition: 0.2s; }
+        .nav-links a:hover { color: #fff; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 28px; border-radius: 12px; font-weight: 800; font-size: 15px;
+            text-decoration: none; border: none; cursor: pointer; transition: 0.25s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35); }
+        .btn-whatsapp { background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark)); color: #fff; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3); }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at top right, #1c2541, #0b132b 75%); color: #fff;
+            padding: 70px 6% 80px; text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px; background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.4); color: #38bdf8; padding: 6px 18px;
+            border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: clamp(28px, 4.5vw, 48px); font-weight: 900; line-height: 1.25; max-width: 880px; margin: 0 auto 18px; }
+        .hero h1 span { color: #38bdf8; }
+        .hero p { font-size: 17px; color: #cbd5e1; max-width: 720px; margin: 0 auto 32px; }
+        .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 45px; }
+
+        /* Trust Stats Bar */
+        .stats-bar {
+            max-width: 980px; margin: 0 auto; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); padding: 22px; gap: 16px;
+        }
+        .stat-item h3 { font-size: 28px; font-weight: 900; color: #38bdf8; }
+        .stat-item p { font-size: 13px; color: #cbd5e1; margin: 0; }
+
+        /* Sections General */
+        section { padding: 70px 6%; }
+        .sec-header { text-align: center; max-width: 740px; margin: 0 auto 48px; }
+        .sec-header h2 { font-size: 31px; font-weight: 900; color: var(--dark); margin-bottom: 10px; }
+        .sec-header p { color: var(--muted); font-size: 15px; }
+
+        /* Pain vs Solution Marketing Comparison */
+        .compare-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; max-width: 1050px; margin: 0 auto;
+        }
+        .compare-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid var(--border);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+        }
+        .compare-card.bad { border-top: 5px solid var(--danger); }
+        .compare-card.good { border-top: 5px solid var(--teal); background: linear-gradient(to bottom, #f0fdfa, #ffffff 35%); }
+        .compare-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 16px; }
+        .compare-list { list-style: none; font-size: 14px; }
+        .compare-list li { margin-bottom: 12px; padding-right: 6px; font-weight: 600; color: #334155; }
+
+        /* Specialties Grid */
+        .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+        .spec-card {
+            background: #fff; padding: 20px 14px; border-radius: 16px; text-align: center;
+            border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.2s;
+        }
+        .spec-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+        .spec-card .icon { font-size: 32px; margin-bottom: 8px; }
+        .spec-card h4 { font-size: 15px; font-weight: 800; color: var(--dark); }
+
+        /* Features Grid */
+        .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; max-width: 1150px; margin: 0 auto; }
+        .feat-card {
+            background: #fff; padding: 28px; border-radius: 18px; border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        .feat-icon {
+            width: 50px; height: 50px; border-radius: 12px; background: #e0f2fe; color: var(--primary-dark);
+            display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 14px;
+        }
+        .feat-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--dark); }
+        .feat-card p { font-size: 14px; color: var(--muted); }
+
+        /* Step-by-Step Guide Cards */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 1150px; margin: 0 auto; }
+        .step-card {
+            background: #fff; padding: 26px 22px; border-radius: 18px; border: 1.5px solid var(--border);
+            position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .step-num {
+            width: 38px; height: 38px; border-radius: 10px; background: var(--dark); color: #38bdf8;
+            font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+        }
+        .step-card h3 { font-size: 17px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+        .step-card p { font-size: 13.5px; color: #475569; }
+        .code-pill {
+            display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 2px 8px;
+            border-radius: 6px; font-family: monospace; font-weight: 700; color: var(--dark); font-size: 12px;
+        }
+
+        /* Reviews Section */
+        .reviews-sec { background: #f1f5f9; }
+        .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1150px; margin: 0 auto; }
+        .rev-card {
+            background: #fff; padding: 24px; border-radius: 16px; border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; margin-bottom: 10px; }
+        .rev-text { font-size: 14px; color: #334155; margin-bottom: 16px; font-weight: 600; }
+        .rev-author { border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .rev-author strong { font-size: 14px; color: var(--dark); display: block; }
+        .rev-author span { font-size: 12px; color: var(--muted); }
+        .verified-pill { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px; }
+
+        /* Pricing & WhatsApp Activation Box */
+        .pricing-box {
+            max-width: 940px; margin: 0 auto; background: #fff; border-radius: 24px;
+            border: 2px solid var(--primary); overflow: hidden; box-shadow: 0 20px 50px rgba(11, 19, 43, 0.1);
+            display: grid; grid-template-columns: 1fr 1.15fr;
+        }
+        .price-side {
+            background: var(--dark); color: #fff; padding: 38px 30px; display: flex; flex-direction: column; justify-content: center;
+        }
+        .price-tag { font-size: 46px; font-weight: 900; color: #38bdf8; line-height: 1.1; margin: 12px 0; }
+        .price-tag small { font-size: 16px; color: #cbd5e1; font-weight: 600; }
+        .price-list { list-style: none; margin-top: 18px; font-size: 14px; color: #e2e8f0; }
+        .price-list li { margin-bottom: 10px; }
+        .act-side { padding: 38px 30px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--dark); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px;
+        }
+
+        /* Floating Live Notification Toast */
+        .live-toast {
+            position: fixed; bottom: 20px; right: 20px; background: #fff; border-right: 5px solid var(--teal);
+            padding: 12px 18px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            z-index: 9999; display: flex; align-items: center; gap: 12px; font-size: 13px;
+            transform: translateX(130%); transition: 0.45s ease; max-width: 340px;
+        }
+        .live-toast.show { transform: translateX(0); }
+
+        footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 30px 6%; font-size: 13px; }
+
+        @media (max-width: 768px) {
+            .pricing-box { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">🏥 ClinicCare <span>Pro</span></div>
+    <div class="nav-links">
+        <a href="#why-us">لماذا ClinicCare؟</a>
+        <a href="#specialties">التخصصات</a>
+        <a href="#how-to-install">طريقة التحميل والتفعيل</a>
+        <a href="#reviews">آراء الأطباء</a>
+        <a href="#activate">شراء وتفعيل</a>
+    </div>
+    <a id="nav-download-btn" href="#download" class="btn btn-primary" style="padding: 9px 18px; font-size: 13px;">⬇️ تحميل مجاني</a>
+</nav>
+
+<header class="hero" id="download">
+    <div class="hero-badge">⚡ الإصدار الجديد 2026 — يعمل بدون إنترنت 100%</div>
+    <h1>حوّل عيادتك لنظام رقمي متكامل <span>مدى الحياة</span> بـ 2,000 جنيه فقط</h1>
+    <p>وداعاً للدفاتر الورقية ولخبطة طابور الانتظار والاشتراكات السنوية الباهظة. سيستم مصري ذكي يتكيف تلقائياً مع تخصص عيادتك (10 تخصصات طبية)، يطبع الروشتة باسم عيادتك، ويقفل حسابات الخزينة في ثوانٍ.</p>
+    
+    <div class="hero-btns">
+        <a id="hero-download-link" href="#" class="btn btn-primary">⬇️ تحميل النسخة التجريبية المجانية (24 ساعة)</a>
+        <a href="#activate" class="btn btn-whatsapp">💬 تفعيل النسخة الكاملة عبر واتساب</a>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>+1,420</h3>
+            <p>عيادة ومركز طبي في مصر</p>
+        </div>
+        <div class="stat-item">
+            <h3>+3,890</h3>
+            <p>تحميل للنسخة التجريبية</p>
+        </div>
+        <div class="stat-item">
+            <h3>10 تخصصات</h3>
+            <p>تخصيص تلقائي للأدوية والخدمات</p>
+        </div>
+        <div class="stat-item">
+            <h3>4.9 / 5 ⭐</h3>
+            <p>تقييم الأطباء والسكرتارية</p>
+        </div>
+    </div>
+</header>
+
+<section id="why-us" style="background: #fff;">
+    <div class="sec-header">
+        <h2>لماذا يختار الأطباء ClinicCare Pro لعياداتهم؟</h2>
+        <p>صممنا البرنامج ليحل أكبر المشاكل اليومية التي تواجه الطبيب والسكرتيرة داخل العيادة</p>
+    </div>
+    <div class="compare-grid">
+        <div class="compare-card bad">
+            <h3 style="color: var(--danger);">❌ الطرق التقليدية والبرامج ذات الاشتراك</h3>
+            <ul class="compare-list">
+                <li>• ضياع ملفات المرضى وصعوبة البحث في الدفاتر الورقية عند عودة المريض.</li>
+                <li>• لخبطة في ترتيب دخول المرضى واعتراضات في صالة الانتظار.</li>
+                <li>• توقف العمل بالكامل عند انقطاع الإنترنت في البرامج السحابية.</li>
+                <li>• دفع اشتراكات سنوية أو شهرية متكررة (4,000 إلى 6,000 ج كل سنة).</li>
+                <li>• عدم وجود رقابة دقيقة على إيرادات الكشوفات والخدمات الإضافية والمصروفات.</li>
+            </ul>
+        </div>
+        <div class="compare-card good">
+            <h3 style="color: var(--teal);">✅ الحل مع ClinicCare Pro</h3>
+            <ul class="compare-list">
+                <li>• أرشيف طبي إلكتروني لكل مريض يظهر بضغطة زر بالاسم أو رقم الموبايل.</li>
+                <li>• طابور انتظار آلي بوقت الحجز ومربع علامة صح (✔) لتأكيد دخول الكشف أو إلغائه.</li>
+                <li>• يعمل أوفلاين بدون إنترنت 100% وبسرعة فائقة وخصوصية تامة على جهازك.</li>
+                <li>• <strong>2,000 جنيه تُدفع مرة واحدة مدى الحياة</strong> بدون أي اشتراكات أو مصاريف مخفية.</li>
+                <li>• خزينة ذكية تفصل صلاحيات السكرتيرة عن الطبيب وتطبع تقرير إقفال اليومية والشهر.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="specialties">
+    <div class="sec-header">
+        <h2>برنامج واحد ذكي يتشكل حسب تخصصك</h2>
+        <p>بمجرد اختيار تخصص عيادتك عند التشغيل لأول مرة، يقوم النظام بتحميل الأدوية الشائعة والخدمات وحقول الكشف وترويسة الروشتة الخاصة بتخصصك تلقائياً</p>
+    </div>
+    <div class="spec-grid">
+        <div class="spec-card"><div class="icon">🧠</div><h4>المخ والأعصاب</h4></div>
+        <div class="spec-card"><div class="icon">🦷</div><h4>طب وجراحة الأسنان</h4></div>
+        <div class="spec-card"><div class="icon">👁️</div><h4>طب وجراحة العيون</h4></div>
+        <div class="spec-card"><div class="icon">🩺</div><h4>الباطنة والجهاز الهضمي</h4></div>
+        <div class="spec-card"><div class="icon">👶</div><h4>الأطفال وحديثي الولادة</h4></div>
+        <div class="spec-card"><div class="icon">🦴</div><h4>العظام والعمود الفقري</h4></div>
+        <div class="spec-card"><div class="icon">🤰</div><h4>النساء والتوليد</h4></div>
+        <div class="spec-card"><div class="icon">❤️</div><h4>القلب والأوعية الدموية</h4></div>
+        <div class="spec-card"><div class="icon">✨</div><h4>الجلدية والليزر</h4></div>
+        <div class="spec-card"><div class="icon">👂</div><h4>الأنف والأذن والحنجرة</h4></div>
+    </div>
+</section>
+
+<section id="features" style="background: #fff;">
+    <div class="sec-header">
+        <h2>مميزات صُممت خصيصاً لراحة الطبيب والسكرتيرة</h2>
+        <p>واجهة عربية بالكامل سهلة وبسيطة يمكن تعلمها في 5 دقائق فقط</p>
+    </div>
+    <div class="feat-grid">
+        <div class="feat-card">
+            <div class="feat-icon">✅</div>
+            <h3>طابور انتظار ذكي بعلامة صح</h3>
+            <p>تسجيل المريض في ثوانٍ مع تسجيل وقت الحجز بدقة، ومربع تفاعلي (✔) لتأكيد دخول المريض الكشف أو التراجع بضغطة واحدة.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">🖨️</div>
+            <h3>روشتة إلكترونية باسم عيادتك</h3>
+            <p>اختصارات جاهزة لأشهر أدوية تخصصك مع إمكانية إضافة أدويتك الخاصة، وطباعة روشتة احترافية باسم العيادة والعنوان.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">💰</div>
+            <h3>خزينة وتقارير إقفال اليومية</h3>
+            <p>حساب تلقائي لإيرادات الكشوفات والخدمات الإضافية والمصروفات مع فلتر ليومية اليوم والشهر وطباعة تقرير الإقفال.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">🔒</div>
+            <h3>صلاحيات منفصلة للطبيب والاستقبال</h3>
+            <p>حساب خاص للسكرتيرة للحجز والطابور فقط، وحساب للطبيب يطلع على الأرشيف الطبي وصافي الخزينة.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">💾</div>
+            <h3>نسخ احتياطي تلقائي ويدوي</h3>
+            <p>أمان تام لبيانات مرضاك مع حفظ نسخة احتياطية يومية تلقائية وإمكانية تحميل نسخة على فلاشة بضغطة زر.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">⚡</div>
+            <h3>إضافة خدمات وأسعار العيادة بحرية</h3>
+            <p>لوحة تحكم لإضافة أي خدمة أو جلسة أو فحص وسعره، مع إمكانية إضافتها للمريض وهو في طابور الانتظار بضغطة زر.</p>
+        </div>
+    </div>
+</section>
+
+<section id="how-to-install" style="background: #f8fafc; border-top: 1px solid var(--border);">
+    <div class="sec-header">
+        <h2>خطوات التحميل والتشغيل والتفعيل (في 3 دقائق)</h2>
+        <p>لا يحتاج البرنامج لأي خطوات تسطيب معقدة — يعمل مباشرة على أي جهاز ويندوز</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>تحميل النسخة التجريبية</h3>
+            <p>اضغط على زر <b>"تحميل النسخة التجريبية المجانية"</b> بالأعلى ليبدأ تنزيل ملف البرنامج المضغوط <span class="code-pill">ClinicCarePro-win32-x64.rar</span> مباشرة على جهازك.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>فك الضغط عن الملف</h3>
+            <p>اضغط كليك يمين على الملف المحمّل واختر <b>Extract Here</b> أو <b>فك الضغط هنا</b> (باستخدام WinRAR أو Windows). سيظهر لك مجلد البرنامج.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>تشغيل البرنامج واختيار التخصص</h3>
+            <p>افتح المجلد واضغط مرتين على أيقونة <span class="code-pill">ClinicCarePro.exe</span>. ستظهر شاشة إعداد العيادة لاختيار تخصصك وكتابة اسم العيادة.<br>بيانات الدخول الافتراضية: <span class="code-pill">doctor</span> وكلمة المرور <span class="code-pill">1234</span>.</p>
+        </div>
+        <div class="step-card" style="border-color: var(--teal);">
+            <div class="step-num" style="background: var(--teal); color: #fff;">4</div>
+            <h3>تفعيل النسخة مدى الحياة</h3>
+            <p>بعد تجربة البرنامج مجاناً (24 ساعة)، انسخ <b>رقم الجهاز (ID)</b> الظاهر أسفل يسار البرنامج وأرسله لنا على واتساب مع تحويل 2,000 ج (إنستاباي أو فودافون كاش) لتستلم كود التفعيل فوراً.</p>
+        </div>
+    </div>
+</section>
+
+<section id="reviews" class="reviews-sec">
+    <div class="sec-header">
+        <h2>ماذا يقول الأطباء عن ClinicCare Pro؟</h2>
+        <p>آراء حقيقية من أطباء ومديري مراكز طبية يستخدمون النظام يومياً في عياداتهم</p>
+    </div>
+    <div class="rev-grid">
+        <div class="rev-card">
+            <div>
+                <div class="stars">★★★★★</div>
+                <p class="rev-text">"البرنامج مريح جداً والسكرتيرة اتعلمته في 10 دقايق، أحلى حاجة إنه شغال من غير نت وسعره مرة واحدة في العمر بدل الاشتراكات السنوية المبالغ فيها."</p>
+            </div>
+            <div class="rev-author">
+                <div>
+                    <strong>د. أحمد عبد الرحمن</strong>
+                    <span>استشاري الباطنة والجهاز الهضمي — القاهرة</span>
+                </div>
+                <span class="verified-pill">✔ عميل مفعّل</span>
+            </div>
+        </div>
+
+        <div class="rev-card">
+            <div>
+                <div class="stars">★★★★★</div>
+                <p class="rev-text">"تخصص الأسنان فيه مظبوط جداً، بنسجل رقم الضرس وخطة الجلسات والخدمات الإضافية والحسابات بتتجمع لوحدها في الخزينة آخر اليوم."</p>
+            </div>
+            <div class="rev-author">
+                <div>
+                    <strong>د. سارة محمود المنشاوي</strong>
+                    <span>أخصائي طب وجراحة الأسنان — الإسكندرية</span>
+                </div>
+                <span class="verified-pill">✔ عميل مفعّل</span>
+            </div>
+        </div>
+
+        <div class="rev-card">
+            <div>
+                <div class="stars">★★★★★</div>
+                <p class="rev-text">"كنت شايل هم نقل الداتا من الدفاتر، لكن موضوع الأرشيف والبحث برقم الموبايل والروشتة المطبوعة باسم العيادة فرق معايا جداً في شكل العيادة قدام المرضى."</p>
+            </div>
+            <div class="rev-author">
+                <div>
+                    <strong>د. كريم طارق الحسيني</strong>
+                    <span>استشاري طب الأطفال وحديثي الولادة — المنصورة</span>
+                </div>
+                <span class="verified-pill">✔ عميل مفعّل</span>
+            </div>
+        </div>
+
+        <div class="rev-card">
+            <div>
+                <div class="stars">★★★★★</div>
+                <p class="rev-text">"الدعم الفني محترم وسريع جداً، حولت إنستاباي واستلمت كود التفعيل على الواتساب في دقيقتين والبرنامج شغال زي الصاروخ."</p>
+            </div>
+            <div class="rev-author">
+                <div>
+                    <strong>د. محمد فاروق الشافعي</strong>
+                    <span>استشاري المخ والأعصاب — الجيزة</span>
+                </div>
+                <span class="verified-pill">✔ عميل مفعّل</span>
+            </div>
+        </div>
+
+        <div class="rev-card">
+            <div>
+                <div class="stars">★★★★★</div>
+                <p class="rev-text">"حقول مقاس النظارة وضغط العين جاهزة بمجرد ما اخترت تخصص العيون، وتقرير إقفال اليومية بيريحني جداً في مراجعة حسابات العيادة."</p>
+            </div>
+            <div class="rev-author">
+                <div>
+                    <strong>د. نهى إبراهيم سالم</strong>
+                    <span>استشاري طب وجراحة العيون — طنطا</span>
+                </div>
+                <span class="verified-pill">✔ عميل مفعّل</span>
+            </div>
+        </div>
+
+        <div class="rev-card">
+            <div>
+                <div class="stars">★★★★★</div>
+                <p class="rev-text">"أفضل استثمار عملته في العيادة السنه دي، زرار النسخ الاحتياطي بيطمني إن بيانات المرضى في أمان دايماً."</p>
+            </div>
+            <div class="rev-author">
+                <div>
+                    <strong>د. حسام الدين مصطفى</strong>
+                    <span>أخصائي جراحة العظام — أسيوط</span>
+                </div>
+                <span class="verified-pill">✔ عميل مفعّل</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="activate">
+    <div class="sec-header">
+        <h2>احصل على النسخة الكاملة مدى الحياة</h2>
+        <p>جرّب البرنامج مجاناً لمدة 24 ساعة أولاً، وعند الرغبة في التفعيل الدائم تواصل معنا مباشرة عبر واتساب</p>
+    </div>
+
+    <div class="pricing-box">
+        <div class="price-side">
+            <span style="color:#38bdf8; font-weight:800; font-size:13px;">باقة العيادة الشاملة</span>
+            <div class="price-tag">2,000 <small>جنيه مصري / مدى الحياة</small></div>
+            <p style="font-size:13px; color:#cbd5e1;">تُدفع مرة واحدة فقط — بدون أي رسوم شهرية أو سنوية</p>
+            <ul class="price-list">
+                <li>✔ تفعيل دائم على جهاز العيادة</li>
+                <li>✔ جميع التخصصات الطبية (10 تخصصات)</li>
+                <li>✔ عدد لا محدود من المرضى والروشتات</li>
+                <li>✔ دعم فني مباشر عبر واتساب: <b>01002327327</b></li>
+                <li>✔ الدفع عبر <b>إنستاباي (InstaPay)</b> أو <b>فودافون كاش</b></li>
+            </ul>
+        </div>
+
+        <div class="act-side">
+            <h3 style="font-size:19px; font-weight:800; margin-bottom:6px; color:var(--dark);">طلب كود التفعيل عبر واتساب</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">انسخ <b>رقم الجهاز (ID)</b> الظاهر أسفل يسار البرنامج وأرسله لنا لاستلام كود التفعيل فوراً:</p>
+            
+            <div class="form-group">
+                <label>اسم الطبيب / العيادة *</label>
+                <input type="text" id="wa-doc-name" placeholder="مثال: د. أحمد محمد - عيادة الباطنة">
+            </div>
+            <div class="form-group">
+                <label>رقم الجهاز الظاهر في البرنامج (Device ID) *</label>
+                <input type="text" id="wa-device-id" placeholder="مثال: A4F89C21B0E3" style="font-family:monospace; text-transform:uppercase;">
+            </div>
+            <div class="form-group">
+                <label>طريقة الدفع المفضلة</label>
+                <select id="wa-pay-method">
+                    <option value="إنستاباي (InstaPay)">إنستاباي (InstaPay)</option>
+                    <option value="فودافون كاش (Vodafone Cash)">فودافون كاش (Vodafone Cash)</option>
+                </select>
+            </div>
+            <button onclick="sendWhatsAppActivation()" class="btn btn-whatsapp" style="width:100%; margin-top:6px;">
+                💬 إرسال طلب التفعيل على واتساب (01002327327)
+            </button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 ClinicCare Pro — جميع الحقوق محفوظة | للدعم الفني والمبيعات واتساب: 01002327327</p>
+</footer>
+
+<div id="live-toast" class="live-toast">
+    <div style="font-size:24px;">🏥</div>
+    <div>
+        <strong id="toast-title" style="display:block; color:var(--dark); font-size:12px;"></strong>
+        <span id="toast-sub" style="color:var(--muted); font-size:11px;"></span>
+    </div>
+</div>
+
+<script>
+    const MY_WHATSAPP_NUMBER = "201002327327";
+    const DOWNLOAD_LINK = "https://github.com/elmarkebmohamed19-sys/cliniccare-pro/releases/download/v1.0.0/ClinicCarePro-win32-x64.rar";
+
+    document.getElementById('hero-download-link').href = DOWNLOAD_LINK;
+    document.getElementById('nav-download-btn').href = DOWNLOAD_LINK;
+
+    function sendWhatsAppActivation() {
+        const docName = document.getElementById('wa-doc-name').value.trim();
+        const deviceId = document.getElementById('wa-device-id').value.trim().toUpperCase();
+        const payMethod = document.getElementById('wa-pay-method').value;
+
+        if (!docName || !deviceId) {
+            alert("من فضلك أدخل اسم الطبيب ورقم الجهاز (Device ID) الظاهر في البرنامج.");
+            return;
+        }
+
+        const message = `السلام عليكم، أرغب في تفعيل برنامج ClinicCare Pro مدى الحياة (2,000 ج).%0A` +
+                        `👨‍⚕️ الاسم: ${encodeURIComponent(docName)}%0A` +
+                        `💻 رقم الجهاز (ID): ${encodeURIComponent(deviceId)}%0A` +
+                        `💳 طريقة الدفع: ${encodeURIComponent(payMethod)}`;
+
+        window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${message}`, '_blank');
+    }
+
+    const liveEvents = [
+        { title: "د. محمود عبد الله — القاهرة", sub: "فعّل النسخة الكاملة مدى الحياة منذ 3 دقائق" },
+        { title: "د. هبة الشناوي — الإسكندرية", sub: "حمّلت النسخة التجريبية لتخصص الأسنان الآن" },
+        { title: "مركز النور الطبي — المنصورة", sub: "فعّل النسخة الكاملة مدى الحياة منذ 12 دقيقة" },
+        { title: "د. طارق الجندي — الزقازيق", sub: "حمّل النسخة التجريبية لتخصص العيون الآن" },
+        { title: "د. عمرو سليمان — المعادي", sub: "فعّل النسخة الكاملة مدى الحياة منذ 18 دقيقة" }
+    ];
+    let toastIdx = 0;
+    setInterval(() => {
+        const toast = document.getElementById('live-toast');
+        document.getElementById('toast-title').innerText = liveEvents[toastIdx].title;
+        document.getElementById('toast-sub').innerText = liveEvents[toastIdx].sub;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4500);
+        toastIdx = (toastIdx + 1) % liveEvents.length;
+    }, 9000);
+</script>
+</body>
+</html>
