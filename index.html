@@ -12,6 +12,8 @@
             --primary: #0ea5e9;
             --primary-dark: #0284c7;
             --teal: #0d9488;
+            --android: #059669;
+            --android-dark: #047857;
             --whatsapp: #25d366;
             --whatsapp-dark: #128c7e;
             --bg: #f8fafc;
@@ -39,11 +41,12 @@
         /* Buttons */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 14px 28px; border-radius: 12px; font-weight: 800; font-size: 15px;
+            padding: 14px 26px; border-radius: 12px; font-weight: 800; font-size: 15px;
             text-decoration: none; border: none; cursor: pointer; transition: 0.25s;
         }
         .btn:hover { transform: translateY(-2px); }
         .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35); }
+        .btn-android { background: linear-gradient(135deg, var(--android), var(--android-dark)); color: #fff; box-shadow: 0 10px 25px rgba(5, 150, 105, 0.35); }
         .btn-whatsapp { background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark)); color: #fff; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3); }
 
         /* Hero Section */
@@ -58,7 +61,7 @@
         }
         .hero h1 { font-size: clamp(28px, 4.5vw, 48px); font-weight: 900; line-height: 1.25; max-width: 880px; margin: 0 auto 18px; }
         .hero h1 span { color: #38bdf8; }
-        .hero p { font-size: 17px; color: #cbd5e1; max-width: 720px; margin: 0 auto 32px; }
+        .hero p { font-size: 17px; color: #cbd5e1; max-width: 740px; margin: 0 auto 32px; }
         .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 45px; }
 
         /* Trust Stats Bar */
@@ -192,16 +195,17 @@
         <a href="#reviews">آراء الأطباء</a>
         <a href="#activate">شراء وتفعيل</a>
     </div>
-    <a href="https://github.com/elmarkebmohamed19-sys/cliniccare-pro/releases/download/v1.0.0/ClinicCarePro-win32-x64.rar" class="btn btn-primary" style="padding: 9px 18px; font-size: 13px;">⬇️ تحميل مجاني</a>
+    <a href="#download" class="btn btn-primary" style="padding: 9px 18px; font-size: 13px;">⬇️ تحميل مجاني</a>
 </nav>
 
 <header class="hero" id="download">
-    <div class="hero-badge">⚡ الإصدار الجديد 2026 — يعمل بدون إنترنت 100%</div>
+    <div class="hero-badge">⚡ الإصدار الجديد 2026 — يعمل بدون إنترنت 100% (كمبيوتر وموبايل أندرويد)</div>
     <h1>حوّل عيادتك لنظام رقمي متكامل <span>مدى الحياة</span> بـ 2,000 جنيه فقط</h1>
-    <p>وداعاً للدفاتر الورقية ولخبطة طابور الانتظار والاشتراكات السنوية الباهظة. سيستم مصري ذكي يتكيف تلقائياً مع تخصص عيادتك (10 تخصصات طبية)، يطبع الروشتة باسم عيادتك، ويقفل حسابات الخزينة في ثوانٍ.</p>
+    <p>وداعاً للدفاتر الورقية ولخبطة طابور الانتظار والاشتراكات السنوية الباهظة. سيستم مصري ذكي يتكيف تلقائياً مع تخصص عيادتك (10 تخصصات طبية)، يطبع الروشتة باسم عيادتك، ويعمل على الكمبيوتر وموبايل الأندرويد أوفلاين 100%.</p>
     
     <div class="hero-btns">
-        <a href="https://github.com/elmarkebmohamed19-sys/cliniccare-pro/releases/download/v1.0.0/ClinicCarePro-win32-x64.rar" class="btn btn-primary">⬇️ تحميل النسخة التجريبية المجانية (24 ساعة)</a>
+        <a id="hero-download-win" href="#" class="btn btn-primary">💻 تحميل نسخة الكمبيوتر (Windows)</a>
+        <a id="hero-download-android" href="#" class="btn btn-android">📱 تحميل تطبيق الأندرويد (Android APK)</a>
         <a href="#activate" class="btn btn-whatsapp">💬 تفعيل النسخة الكاملة عبر واتساب</a>
     </div>
 
@@ -246,7 +250,7 @@
             <ul class="compare-list">
                 <li>• أرشيف طبي إلكتروني لكل مريض يظهر بضغطة زر بالاسم أو رقم الموبايل.</li>
                 <li>• طابور انتظار آلي بوقت الحجز ومربع علامة صح (✔) لتأكيد دخول الكشف أو إلغائه.</li>
-                <li>• يعمل أوفلاين بدون إنترنت 100% وبسرعة فائقة وخصوصية تامة على جهازك.</li>
+                <li>• يعمل أوفلاين بدون إنترنت 100% على <b>الكمبيوتر وموبايل الأندرويد</b> وبسرعة فائقة.</li>
                 <li>• <strong>2,000 جنيه تُدفع مرة واحدة مدى الحياة</strong> بدون أي اشتراكات أو مصاريف مخفية.</li>
                 <li>• خزينة ذكية تفصل صلاحيات السكرتيرة عن الطبيب وتطبع تقرير إقفال اليومية والشهر.</li>
             </ul>
@@ -295,14 +299,14 @@
             <p>حساب تلقائي لإيرادات الكشوفات والخدمات الإضافية والمصروفات مع فلتر ليومية اليوم والشهر وطباعة تقرير الإقفال.</p>
         </div>
         <div class="feat-card">
-            <div class="feat-icon">🔒</div>
-            <h3>صلاحيات منفصلة للطبيب والاستقبال</h3>
-            <p>حساب خاص للسكرتيرة للحجز والطابور فقط، وحساب للطبيب يطلع على الأرشيف الطبي وصافي الخزينة.</p>
+            <div class="feat-icon">📱</div>
+            <h3>نسخة للكمبيوتر ونسخة للأندرويد</h3>
+            <p>إمكانية تشغيل النظام على جهاز كمبيوتر العيادة أو مباشرة من هاتفك الأندرويد في أي مكان بدون الحاجة لاتصال بالإنترنت.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon">💾</div>
             <h3>نسخ احتياطي تلقائي ويدوي</h3>
-            <p>أمان تام لبيانات مرضاك مع حفظ نسخة احتياطية يومية تلقائية وإمكانية تحميل نسخة على فلاشة بضغطة زر.</p>
+            <p>أمان تام لبيانات مرضاك مع حفظ نسخة احتياطية يومية تلقائية وإمكانية تحميل نسخة على فلاشة أو موبايلك بضغطة زر.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon">⚡</div>
@@ -315,28 +319,28 @@
 <section id="how-to-install" style="background: #f8fafc; border-top: 1px solid var(--border);">
     <div class="sec-header">
         <h2>خطوات التحميل والتشغيل والتفعيل (في 3 دقائق)</h2>
-        <p>لا يحتاج البرنامج لأي خطوات تسطيب معقدة — يعمل مباشرة على أي جهاز ويندوز</p>
+        <p>اختر النسخة المناسبة لجهازك (كمبيوتر Windows أو موبايل Android) وابدأ التجربة المجانية فوراً</p>
     </div>
     <div class="steps-grid">
         <div class="step-card">
             <div class="step-num">1</div>
             <h3>تحميل النسخة التجريبية</h3>
-            <p>اضغط على زر <b>"تحميل النسخة التجريبية المجانية"</b> بالأعلى ليبدأ تنزيل ملف البرنامج المضغوط <span class="code-pill">ClinicCarePro-win32-x64.rar</span> مباشرة على جهازك.</p>
+            <p>اضغط على زر <b>"تحميل نسخة الكمبيوتر"</b> لتنزيل <span class="code-pill">ClinicCarePro-win32-x64.rar</span>، أو زر <b>"تطبيق الأندرويد"</b> لتنزيل <span class="code-pill">ClinicCarePro-Android.apk</span>.</p>
         </div>
         <div class="step-card">
             <div class="step-num">2</div>
-            <h3>فك الضغط عن الملف</h3>
-            <p>اضغط كليك يمين على الملف المحمّل واختر <b>Extract Here</b> أو <b>فك الضغط هنا</b> (باستخدام WinRAR أو Windows). سيظهر لك مجلد البرنامج.</p>
+            <h3>التثبيت أو فك الضغط</h3>
+            <p><b>للكمبيوتر:</b> اضغط كليك يمين واختر <b>Extract Here</b>.<br><b>للأندرويد:</b> افتح ملف الـ <span class="code-pill">APK</span> واضغط <b>تثبيت (Install)</b> وسيعمل التطبيق فوراً أوفلاين.</p>
         </div>
         <div class="step-card">
             <div class="step-num">3</div>
-            <h3>تشغيل البرنامج واختيار التخصص</h3>
-            <p>افتح المجلد واضغط مرتين على أيقونة <span class="code-pill">ClinicCarePro.exe</span>. ستظهر شاشة إعداد العيادة لاختيار تخصصك وكتابة اسم العيادة.<br>بيانات الدخول الافتراضية: <span class="code-pill">doctor</span> وكلمة المرور <span class="code-pill">1234</span>.</p>
+            <h3>تشغيل النظام واختيار التخصص</h3>
+            <p>شغّل البرنامج واختر تخصص عيادتك واكتب اسمها. بيانات الدخول الافتراضية: <span class="code-pill">doctor</span> وكلمة المرور <span class="code-pill">1234</span>.</p>
         </div>
         <div class="step-card" style="border-color: var(--teal);">
             <div class="step-num" style="background: var(--teal); color: #fff;">4</div>
             <h3>تفعيل النسخة مدى الحياة</h3>
-            <p>بعد تجربة البرنامج مجاناً (24 ساعة)، انسخ <b>رقم الجهاز (ID)</b> الظاهر أسفل يسار البرنامج وأرسله لنا على واتساب مع تحويل 2,000 ج (إنستاباي أو فودافون كاش) لتستلم كود التفعيل فوراً.</p>
+            <p>بعد تجربة البرنامج مجاناً (24 ساعة)، انسخ <b>رقم الجهاز (ID)</b> الظاهر في القائمة الجانبية وأرسله لنا على واتساب مع تحويل 2,000 ج لاستلام كود التفعيل فوراً.</p>
         </div>
     </div>
 </section>
@@ -445,9 +449,9 @@
             <div class="price-tag">2,000 <small>جنيه مصري / مدى الحياة</small></div>
             <p style="font-size:13px; color:#cbd5e1;">تُدفع مرة واحدة فقط — بدون أي رسوم شهرية أو سنوية</p>
             <ul class="price-list">
-                <li>✔ تفعيل دائم على جهاز العيادة</li>
+                <li>✔ تفعيل دائم مدى الحياة</li>
+                <li>✔ متوفر للكمبيوتر (Windows) والموبايل (Android)</li>
                 <li>✔ جميع التخصصات الطبية (10 تخصصات)</li>
-                <li>✔ عدد لا محدود من المرضى والروشتات</li>
                 <li>✔ دعم فني مباشر عبر واتساب: <b>01002327327</b></li>
                 <li>✔ الدفع عبر <b>إنستاباي (InstaPay)</b> أو <b>فودافون كاش</b></li>
             </ul>
@@ -455,7 +459,7 @@
 
         <div class="act-side">
             <h3 style="font-size:19px; font-weight:800; margin-bottom:6px; color:var(--dark);">طلب كود التفعيل عبر واتساب</h3>
-            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">انسخ <b>رقم الجهاز (ID)</b> الظاهر أسفل يسار البرنامج وأرسله لنا لاستلام كود التفعيل فوراً:</p>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">انسخ <b>رقم الجهاز (ID)</b> الظاهر في البرنامج وأرسله لنا لاستلام كود التفعيل فوراً:</p>
             
             <div class="form-group">
                 <label>اسم الطبيب / العيادة *</label>
@@ -463,7 +467,7 @@
             </div>
             <div class="form-group">
                 <label>رقم الجهاز الظاهر في البرنامج (Device ID) *</label>
-                <input type="text" id="wa-device-id" placeholder="مثال: A4F89C21B0E3" style="font-family:monospace; text-transform:uppercase;">
+                <input type="text" id="wa-device-id" placeholder="مثال: AND-A4F89C21" style="font-family:monospace; text-transform:uppercase;">
             </div>
             <div class="form-group">
                 <label>طريقة الدفع المفضلة</label>
@@ -493,6 +497,11 @@
 
 <script>
     const MY_WHATSAPP_NUMBER = "201002327327";
+    const DOWNLOAD_LINK_WIN = "https://github.com/elmarkebmohamed19-sys/cliniccare-pro/releases/download/v1.0.0/ClinicCarePro-win32-x64.rar";
+    const DOWNLOAD_LINK_ANDROID = "https://github.com/elmarkebmohamed19-sys/cliniccare-android/releases/download/v1.0.0/ClinicCarePro-Android.apk";
+
+    document.getElementById('hero-download-win').href = DOWNLOAD_LINK_WIN;
+    document.getElementById('hero-download-android').href = DOWNLOAD_LINK_ANDROID;
 
     function sendWhatsAppActivation() {
         const docName = document.getElementById('wa-doc-name').value.trim();
@@ -514,7 +523,7 @@
 
     const liveEvents = [
         { title: "د. محمود عبد الله — القاهرة", sub: "فعّل النسخة الكاملة مدى الحياة منذ 3 دقائق" },
-        { title: "د. هبة الشناوي — الإسكندرية", sub: "حمّلت النسخة التجريبية لتخصص الأسنان الآن" },
+        { title: "د. هبة الشناوي — الإسكندرية", sub: "حمّلت تطبيق الأندرويد لتخصص الأسنان الآن" },
         { title: "مركز النور الطبي — المنصورة", sub: "فعّل النسخة الكاملة مدى الحياة منذ 12 دقيقة" },
         { title: "د. طارق الجندي — الزقازيق", sub: "حمّل النسخة التجريبية لتخصص العيون الآن" },
         { title: "د. عمرو سليمان — المعادي", sub: "فعّل النسخة الكاملة مدى الحياة منذ 18 دقيقة" }
